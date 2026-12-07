@@ -71,5 +71,5 @@ namespace param_sfo {
 
         public: param_sfo_file(const std::string& path);
         public: void print(const bool hex);
- };
+    };
 }
