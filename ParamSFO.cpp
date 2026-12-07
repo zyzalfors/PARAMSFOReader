@@ -108,8 +108,6 @@ void param_sfo::param_sfo_file::read_param_entry(std::ifstream& in_stream, index
 
     for(uint i = 0; i < param_entry.datum_len; i++)
         param_entry.data_table_entry += in_stream.get();
-
-    param_entry.data_table_entry.erase(remove(param_entry.data_table_entry.begin(), param_entry.data_table_entry.end(), '\0'), param_entry.data_table_entry.end());
 }
 
 void param_sfo::param_sfo_file::read_param_table(std::ifstream& in_stream) {
