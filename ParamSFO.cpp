@@ -1,6 +1,7 @@
-#include "param_sfo.h"
+#include "ParamSFO.h"
 #include <iostream>
 #include <stdexcept>
+#include <exception>
 #include <algorithm>
 #include <iomanip>
 
@@ -35,7 +36,7 @@ void param_sfo::param_sfo_file::read_header(std::ifstream& in_stream) {
     this->header.tables_entries = to_uint(buffer, 4);
 }
 
-void param_sfo::param_sfo_file::read_index_table_entry(std::ifstream& in_stream, const uint& i, index_table_entry_t& index_table_entry) {
+void param_sfo::param_sfo_file::read_index_table_entry(std::ifstream& in_stream, const uint i, index_table_entry_t& index_table_entry) {
     byte buffer[4];
 
     //read key_offset
@@ -120,7 +121,7 @@ void param_sfo::param_sfo_file::read_param_table(std::ifstream& in_stream) {
 }
 
 //PARAM.SFO numbers are stored as little-endian byte arrays, so it is necessary to translate them to big-endian
-uint param_sfo::param_sfo_file::to_uint(byte LE_array[], const int& size) {
+uint param_sfo::param_sfo_file::to_uint(byte LE_array[], const int size) {
     uint num = 0;
 
     for(int i = size - 1; i >= 0; i--)
@@ -144,7 +145,7 @@ param_sfo::param_sfo_file::param_sfo_file(const std::string& path) {
     in_stream.close();
 }
 
-void param_sfo::param_sfo_file::print(const bool& hex) {
+void param_sfo::param_sfo_file::print(const bool hex) {
     std::cout << "PATH\n" << this->path << "\n\n";
     std::cout << "SFO VERSION\n";
 

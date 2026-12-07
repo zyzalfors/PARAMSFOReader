@@ -1,12 +1,8 @@
-#include "param_sfo.cpp"
-#include <exception>
+#include "ParamSFO.cpp"
 #define HEX "\\x"
 
 int main(int argc, char* argv[]) {
     try {
-        if(argc > 4)
-            throw std::invalid_argument("Invalid command");
-
         std::string path;
         bool hex = false;
 

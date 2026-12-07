@@ -1,5 +1,3 @@
-#ifndef PARAM_SFO_H
-#define PARAM_SFO_H
 #include <fstream>
 #include <string>
 #include <vector>
@@ -60,18 +58,17 @@ namespace param_sfo {
     class param_sfo_file {
         private: const static uint MAGIC = 0x46535000;
         private: void read_header(std::ifstream& in_stream);
-        private: void read_index_table_entry(std::ifstream& in_stream, const uint& i, index_table_entry_t& index_table_entry);
+        private: void read_index_table_entry(std::ifstream& in_stream, const uint i, index_table_entry_t& index_table_entry);
         private: void read_index_table(std::ifstream& in_stream);
         private: void read_param_entry(std::ifstream& in_stream, index_table_entry_t& index_table_entry, param_entry_t& param_entry);
         private: void read_param_table(std::ifstream& in_stream);
-        private: static uint to_uint(byte LE_array[], const int& size);
+        private: static uint to_uint(byte LE_array[], const int size);
 
         public: std::string path;
         public: header_t header;
         public: index_table_t index_table;
         public: param_table_t param_table;
         public: param_sfo_file(const std::string& path);
-        public: void print(const bool& hex);
+        public: void print(const bool hex);
  };
 }
-#endif
