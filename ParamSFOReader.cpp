@@ -17,8 +17,7 @@ int main(int argc, char* argv[]) {
         if(path.size() == 0)
             throw std::invalid_argument("Invalid PARAM.SFO file path");
 
-        param_sfo::param_sfo_file sfo_file(path);
-        sfo_file.print(hex);
+        param_sfo::param_sfo_file(path).print(hex);
     }
     catch(const std::exception& e) {
         std::cout << e.what() << "\n";

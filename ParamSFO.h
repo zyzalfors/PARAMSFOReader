@@ -43,9 +43,10 @@ namespace param_sfo {
     } index_table_t;
 
     typedef struct {
+        uint datum_offset;
         std::string keys_table_entry;
         uint key_len;
-        std::string data_table_entry;
+        std::vector<byte> data_table_entry;
         uint datum_len;
         std::string datum_fmt;
     } param_entry_t;
